@@ -3,12 +3,13 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Particles from "@/components/Particles";
+import DiscordFloat from "@/components/DiscordFloat";
 
 export const metadata: Metadata = {
   title: "EterionMC | Server Minecraft Survival & Adventure",
   description:
-    "Benvenuto su EterionMC — il server Minecraft italiano di Survival, Adventure, Economy e divertimento. Acquista VIP, scopri lo staff e resta aggiornato sugli annunci!",
-  keywords: ["EterionMC", "Minecraft", "Server Minecraft", "Survival", "VIP", "Italia"],
+    "Benvenuto su EterionMC — il server Minecraft italiano di Survival, Adventure, Economy e divertimento. Acquista VIP, vota, scopri lo staff e resta aggiornato!",
+  keywords: ["EterionMC", "Minecraft", "Server Minecraft", "Survival", "VIP", "Italia", "Vote"],
   openGraph: {
     title: "EterionMC | Server Minecraft",
     description: "Il miglior server Minecraft Survival & Adventure italiano.",
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="flex-1">{children}</main>
           <Footer />
         </div>
+        <DiscordFloat />
       </body>
     </html>
   );
