@@ -1,13 +1,12 @@
 "use client";
 
 export default function Particles() {
-  // Generate a fixed set of particles for consistent SSR/CSR
-  const particles = Array.from({ length: 28 }, (_, i) => ({
+  const particles = Array.from({ length: 18 }, (_, i) => ({
     id: i,
-    left: `${(i * 17 + 7) % 100}%`,
-    delay: `${(i * 0.7) % 12}s`,
-    duration: `${10 + (i % 8)}s`,
-    size: 3 + (i % 4),
+    left: `${(i * 19 + 5) % 100}%`,
+    delay: `${(i * 0.9) % 12}s`,
+    duration: `${12 + (i % 6)}s`,
+    size: 2 + (i % 3),
   }));
 
   return (
@@ -22,12 +21,7 @@ export default function Particles() {
             animationDuration: p.duration,
             width: p.size,
             height: p.size,
-            background:
-              p.id % 3 === 0
-                ? "#17DD62"
-                : p.id % 3 === 1
-                ? "#4AEDD9"
-                : "#FCEE4B",
+            background: p.id % 3 === 0 ? "#22c55e" : p.id % 3 === 1 ? "#22d3ee" : "#fbbf24",
           }}
         />
       ))}

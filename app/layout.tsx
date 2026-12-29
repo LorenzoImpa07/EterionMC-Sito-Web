@@ -8,15 +8,7 @@ export const metadata: Metadata = {
   title: "EterionMC | Server Minecraft Survival & Adventure",
   description:
     "Benvenuto su EterionMC — il server Minecraft italiano di Survival, Adventure, Economy e divertimento. Acquista VIP, scopri lo staff e resta aggiornato sugli annunci!",
-  keywords: [
-    "EterionMC",
-    "Minecraft",
-    "Server Minecraft",
-    "Survival",
-    "VIP",
-    "Italia",
-    "Minecraft Server",
-  ],
+  keywords: ["EterionMC", "Minecraft", "Server Minecraft", "Survival", "VIP", "Italia"],
   openGraph: {
     title: "EterionMC | Server Minecraft",
     description: "Il miglior server Minecraft Survival & Adventure italiano.",
@@ -24,18 +16,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="it">
       <body className="min-h-screen flex flex-col relative">
+        <div className="biome-bg" aria-hidden="true" />
         <Particles />
-        <Navbar />
-        <main className="flex-1 relative z-10">{children}</main>
-        <Footer />
+        <div className="relative z-10 flex flex-col min-h-screen">
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   );
