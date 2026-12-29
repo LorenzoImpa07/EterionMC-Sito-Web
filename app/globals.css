@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap');
+
+:root {
+  --mc-grass: #5D9C3D;
+  --mc-emerald: #17DD62;
+  --mc-gold: #FCEE4B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #e5e5e5;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #111;
+}
+::-webkit-scrollbar-thumb {
+  background: #5D9C3D;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #17DD62;
+}
+
+/* Minecraft block button style */
+.mc-btn {
+  @apply relative inline-flex items-center justify-center px-6 py-3 font-bold uppercase tracking-wider
+         bg-minecraft-grass text-white border-b-4 border-r-4 border-black/40
+         transition-all duration-150 active:border-b-0 active:border-r-0 active:translate-x-1 active:translate-y-1;
+}
+
+.mc-btn:hover {
+  @apply brightness-110 shadow-glow;
+}
+
+.mc-btn-gold {
+  @apply bg-minecraft-gold text-black border-black/30;
+}
+
+.mc-btn-diamond {
+  @apply bg-minecraft-diamond text-black border-black/30;
+}
+
+.mc-panel {
+  @apply bg-minecraft-panel/90 border border-minecraft-border rounded-lg backdrop-blur-sm;
+}
+
+.mc-card {
+  @apply bg-gradient-to-b from-[#1c1c1c] to-[#121212] border border-[#2a2a2a] rounded-xl
+         hover:border-minecraft-emerald/50 transition-all duration-300;
+}
+
+/* Pixel text effect */
+.pixel-text {
+  font-family: 'Press Start 2P', cursive;
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* Shine effect for premium cards */
+.shine {
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* Floating particles background */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #17DD62;
+  border-radius: 1px;
+  opacity: 0.3;
+  animation: rise 12s linear infinite;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.4;
+  }
+  90% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-minecraft-emerald via-minecraft-diamond to-minecraft-gold;
+}
+
+/* Status online pulse */
+.status-online {
+  @apply relative;
+}
+.status-online::before {
+  content: '';
+  @apply absolute -left-3 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-minecraft-emerald;
+  animation: pulse 2s infinite;
+}
