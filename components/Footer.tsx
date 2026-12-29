@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Heart } from "lucide-react";
+import { LOGO_DATA_URI } from "@/lib/logo";
 
 export default function Footer() {
   return (
@@ -8,11 +9,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
           <div>
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
-                <span className="font-display font-bold text-black">E</span>
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={LOGO_DATA_URI}
+                alt="EterionMC"
+                width={40}
+                height={40}
+                className="rounded-full object-cover ring-1 ring-white/10 w-10 h-10"
+              />
               <span className="font-display font-bold text-white">
-                Eterion<span className="text-emerald-400">MC</span>
+                Eterion<span className="text-cyan-400">MC</span>
               </span>
             </div>
             <p className="text-sm text-gray-500 leading-relaxed">
@@ -31,7 +37,7 @@ export default function Footer() {
                 { href: "/leaderboard", label: "Classifiche" },
               ].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-emerald-400 transition">{l.label}</Link>
+                  <Link href={l.href} className="hover:text-cyan-400 transition">{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -49,7 +55,7 @@ export default function Footer() {
                 { href: "/gallery", label: "Gallery" },
               ].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-emerald-400 transition">{l.label}</Link>
+                  <Link href={l.href} className="hover:text-cyan-400 transition">{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -60,11 +66,11 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-gray-400">
               <li>
                 <span className="text-gray-600">IP:</span>{" "}
-                <span className="text-emerald-400 font-mono">play.eterionmc.it</span>
+                <span className="text-cyan-400 font-mono">play.eterionmc.it</span>
               </li>
               <li><span className="text-gray-600">Versione:</span> 1.20 – 1.21+</li>
               <li>
-                <a href="https://discord.gg/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition">
+                <a href="https://discord.gg/" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition">
                   Discord Community
                 </a>
               </li>

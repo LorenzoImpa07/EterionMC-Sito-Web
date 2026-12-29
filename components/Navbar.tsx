@@ -8,6 +8,7 @@ import {
   Trophy, HelpCircle, Camera, Medal, UserPlus, Ban,
 } from "lucide-react";
 import clsx from "clsx";
+import { LOGO_DATA_URI } from "@/lib/logo";
 
 const links = [
   { href: "/", label: "Home", icon: Home },
@@ -31,12 +32,17 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#06080c]/85 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[68px] gap-4">
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/25">
-              <span className="font-display font-bold text-lg text-black">E</span>
-            </div>
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={LOGO_DATA_URI}
+              alt="EterionMC"
+              width={44}
+              height={44}
+              className="rounded-full object-cover ring-1 ring-white/10 group-hover:ring-cyan-400/50 transition shadow-lg shadow-purple-500/30 w-11 h-11"
+            />
             <span className="font-display font-bold text-lg text-white tracking-tight hidden sm:block">
-              Eterion<span className="text-emerald-400">MC</span>
+              Eterion<span className="text-cyan-400">MC</span>
             </span>
           </Link>
 
@@ -50,7 +56,7 @@ export default function Navbar() {
                   className={clsx(
                     "px-2.5 py-2 rounded-lg text-[13px] font-medium transition-all duration-200",
                     active
-                      ? "text-emerald-400 bg-emerald-500/10"
+                      ? "text-cyan-400 bg-cyan-500/10"
                       : "text-gray-400 hover:text-white hover:bg-white/5"
                   )}
                 >
@@ -92,7 +98,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className={clsx(
                     "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition",
-                    active ? "bg-emerald-500/15 text-emerald-400" : "text-gray-400 hover:bg-white/5 hover:text-white"
+                    active ? "bg-cyan-500/15 text-cyan-400" : "text-gray-400 hover:bg-white/5 hover:text-white"
                   )}
                 >
                   <Icon size={18} />
