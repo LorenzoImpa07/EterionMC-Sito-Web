@@ -16,7 +16,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm text-gray-500 leading-relaxed">
-              Il server Minecraft Survival & Adventure italiano dove l&apos;avventura non finisce mai.
+              Server Minecraft Survival & Adventure italiano. Combatti, costruisci, esplora.
             </p>
           </div>
 
@@ -25,10 +25,10 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-gray-400">
               {[
                 { href: "/", label: "Home" },
+                { href: "/news", label: "Notizie" },
                 { href: "/store", label: "Store" },
                 { href: "/vote", label: "Vota" },
                 { href: "/leaderboard", label: "Classifiche" },
-                { href: "/gallery", label: "Gallery" },
               ].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="hover:text-emerald-400 transition">{l.label}</Link>
@@ -42,19 +42,16 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-gray-400">
               {[
                 { href: "/staff", label: "Staff" },
-                { href: "/news", label: "News & Annunci" },
+                { href: "/candidature", label: "Candidature" },
+                { href: "/bans", label: "Bans & Appelli" },
+                { href: "/rules", label: "Regolamento" },
                 { href: "/faq", label: "FAQ" },
-                { href: "/rules", label: "Regole" },
+                { href: "/gallery", label: "Gallery" },
               ].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="hover:text-emerald-400 transition">{l.label}</Link>
                 </li>
               ))}
-              <li>
-                <a href="https://discord.gg/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition">
-                  Discord
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -66,7 +63,11 @@ export default function Footer() {
                 <span className="text-emerald-400 font-mono">play.eterionmc.it</span>
               </li>
               <li><span className="text-gray-600">Versione:</span> 1.20 – 1.21+</li>
-              <li><span className="text-gray-600">Modalità:</span> Survival · Economy</li>
+              <li>
+                <a href="https://discord.gg/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition">
+                  Discord Community
+                </a>
+              </li>
               <li className="flex items-center gap-1.5 text-gray-500 pt-2">
                 Fatto con <Heart size={12} className="text-red-500" /> in Italia
               </li>
