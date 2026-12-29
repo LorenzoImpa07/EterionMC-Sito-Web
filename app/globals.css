@@ -2,142 +2,153 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap');
 
 :root {
-  --mc-grass: #5D9C3D;
-  --mc-emerald: #17DD62;
-  --mc-gold: #FCEE4B;
+  --mc-emerald: #22c55e;
+  --mc-gold: #fbbf24;
+  --mc-diamond: #22d3ee;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
-  background-color: #0a0a0a;
-  color: #e5e5e5;
+  background-color: #06080c;
+  color: #e8eaed;
   font-family: 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
+  min-height: 100vh;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #111;
-}
-::-webkit-scrollbar-thumb {
-  background: #5D9C3D;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #17DD62;
-}
-
-/* Minecraft block button style */
-.mc-btn {
-  @apply relative inline-flex items-center justify-center px-6 py-3 font-bold uppercase tracking-wider
-         bg-minecraft-grass text-white border-b-4 border-r-4 border-black/40
-         transition-all duration-150 active:border-b-0 active:border-r-0 active:translate-x-1 active:translate-y-1;
+/* BIOME BACKGROUND - Minecraft forest atmosphere */
+.biome-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #05070a;
+  background-image:
+    linear-gradient(180deg, rgba(6,10,18,0.5) 0%, rgba(6,10,18,0.72) 35%, rgba(6,10,18,0.9) 65%, #06080c 100%),
+    radial-gradient(ellipse 120% 70% at 50% -10%, rgba(34,197,94,0.14) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 85% 15%, rgba(34,211,238,0.08) 0%, transparent 45%),
+    url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=75');
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
-.mc-btn:hover {
-  @apply brightness-110 shadow-glow;
+.biome-fog {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 45%;
+  background: linear-gradient(to top, #06080c 5%, transparent 100%);
+  pointer-events: none;
 }
 
-.mc-btn-gold {
-  @apply bg-minecraft-gold text-black border-black/30;
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0c10; }
+::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #22c55e; }
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+         font-semibold text-sm tracking-wide
+         bg-emerald-500 text-black
+         hover:bg-emerald-400 active:scale-[0.98]
+         transition-all duration-200;
+  box-shadow: 0 0 0 1px rgba(34,197,94,0.3), 0 8px 24px -4px rgba(34,197,94,0.35);
+}
+.btn-primary:hover {
+  box-shadow: 0 0 0 1px rgba(34,197,94,0.5), 0 12px 32px -4px rgba(34,197,94,0.45);
 }
 
-.mc-btn-diamond {
-  @apply bg-minecraft-diamond text-black border-black/30;
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+         font-semibold text-sm tracking-wide
+         bg-white/5 text-white border border-white/10
+         hover:bg-white/10 hover:border-white/20 active:scale-[0.98]
+         transition-all duration-200 backdrop-blur-sm;
 }
 
-.mc-panel {
-  @apply bg-minecraft-panel/90 border border-minecraft-border rounded-lg backdrop-blur-sm;
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+         font-semibold text-sm tracking-wide
+         bg-amber-400 text-black
+         hover:bg-amber-300 active:scale-[0.98]
+         transition-all duration-200;
+  box-shadow: 0 0 0 1px rgba(251,191,36,0.3), 0 8px 24px -4px rgba(251,191,36,0.3);
 }
 
-.mc-card {
-  @apply bg-gradient-to-b from-[#1c1c1c] to-[#121212] border border-[#2a2a2a] rounded-xl
-         hover:border-minecraft-emerald/50 transition-all duration-300;
+.glass {
+  background: rgba(15, 18, 25, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Pixel text effect */
-.pixel-text {
-  font-family: 'Press Start 2P', cursive;
-  text-shadow: 2px 2px 0 #000;
+.glass-strong {
+  background: rgba(12, 15, 22, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Shine effect for premium cards */
-.shine {
-  background: linear-gradient(
-    110deg,
-    transparent 25%,
-    rgba(255, 255, 255, 0.15) 50%,
-    transparent 75%
-  );
-  background-size: 200% 100%;
-  animation: shine 3s linear infinite;
+.card {
+  @apply rounded-2xl transition-all duration-300;
+  background: linear-gradient(180deg, rgba(22, 26, 36, 0.92) 0%, rgba(14, 17, 24, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.card:hover {
+  border-color: rgba(34, 197, 94, 0.28);
+  box-shadow: 0 20px 40px -16px rgba(0,0,0,0.5), 0 0 0 1px rgba(34,197,94,0.12);
+  transform: translateY(-3px);
 }
 
-@keyframes shine {
-  0% { background-position: 200% center; }
-  100% { background-position: -200% center; }
+.font-display {
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
 }
 
-/* Floating particles background */
+.gradient-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #4ade80 0%, #22d3ee 45%, #fbbf24 100%);
+}
+
 .particles {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
   overflow: hidden;
 }
-
 .particle {
   position: absolute;
-  width: 4px;
-  height: 4px;
-  background: #17DD62;
-  border-radius: 1px;
-  opacity: 0.3;
-  animation: rise 12s linear infinite;
+  border-radius: 50%;
+  opacity: 0.22;
+  animation: rise 14s linear infinite;
 }
-
 @keyframes rise {
-  0% {
-    transform: translateY(100vh) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.4;
-  }
-  90% {
-    opacity: 0.2;
-  }
-  100% {
-    transform: translateY(-10vh) rotate(360deg);
-    opacity: 0;
-  }
+  0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+  15% { opacity: 0.3; }
+  85% { opacity: 0.12; }
+  100% { transform: translateY(-5vh) scale(1); opacity: 0; }
 }
 
-/* Gradient text */
-.gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-minecraft-emerald via-minecraft-diamond to-minecraft-gold;
-}
-
-/* Status online pulse */
-.status-online {
-  @apply relative;
-}
-.status-online::before {
+.shine { position: relative; overflow: hidden; }
+.shine::after {
   content: '';
-  @apply absolute -left-3 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-minecraft-emerald;
-  animation: pulse 2s infinite;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.05) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: shine-move 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shine-move {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.section-soft {
+  background: linear-gradient(180deg, transparent 0%, rgba(6,8,12,0.5) 15%, #06080c 100%);
 }
