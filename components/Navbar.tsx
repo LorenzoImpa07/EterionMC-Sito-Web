@@ -19,72 +19,61 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-minecraft-border/80 bg-[#0a0a0a]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#06080c]/75 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+        <div className="flex items-center justify-between h-[68px]">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 bg-gradient-to-br from-minecraft-grass to-minecraft-emerald rounded-lg flex items-center justify-center shadow-mc-block group-hover:shadow-glow transition-shadow">
-              <span className="pixel-text text-xs text-white">E</span>
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:shadow-emerald-500/40 transition-shadow">
+              <span className="font-display font-bold text-lg text-black">E</span>
             </div>
-            <div>
-              <span className="pixel-text text-sm sm:text-base text-white group-hover:text-minecraft-emerald transition-colors">
-                Eterion<span className="text-minecraft-emerald">MC</span>
+            <div className="leading-tight">
+              <span className="font-display font-bold text-lg text-white tracking-tight">
+                Eterion<span className="text-emerald-400">MC</span>
               </span>
               <p className="text-[10px] text-gray-500 hidden sm:block tracking-widest uppercase">
-                Survival • Adventure
+                Survival · Adventure
               </p>
             </div>
           </Link>
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
-            {links.map(({ href, label, icon: Icon }) => {
+          <nav className="hidden md:flex items-center gap-0.5">
+            {links.map(({ href, label }) => {
               const active = pathname === href;
               return (
                 <Link
                   key={href}
                   href={href}
                   className={clsx(
-                    "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all",
+                    "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
                     active
-                      ? "bg-minecraft-grass/20 text-minecraft-emerald border border-minecraft-grass/40"
+                      ? "text-emerald-400 bg-emerald-500/10"
                       : "text-gray-400 hover:text-white hover:bg-white/5"
                   )}
                 >
-                  <Icon size={16} />
                   {label}
                 </Link>
               );
             })}
           </nav>
 
-          {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <a
-              href="https://discord.gg/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mc-btn text-sm !py-2 !px-4"
-            >
+            <a href="https://discord.gg/" target="_blank" rel="noopener noreferrer" className="btn-primary !py-2.5 !px-5 text-sm">
               Discord
             </a>
           </div>
 
-          {/* Mobile menu button */}
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden p-2 rounded-lg text-gray-300 hover:bg-white/10"
+            className="md:hidden p-2.5 rounded-xl text-gray-300 hover:bg-white/10 transition"
             aria-label="Menu"
           >
-            {open ? <X size={24} /> : <Menu size={24} />}
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-minecraft-border bg-[#0f0f0f]">
+        <div className="md:hidden border-t border-white/[0.06] bg-[#0a0c12]/95 backdrop-blur-xl">
           <nav className="flex flex-col p-4 gap-1">
             {links.map(({ href, label, icon: Icon }) => {
               const active = pathname === href;
@@ -94,10 +83,8 @@ export default function Navbar() {
                   href={href}
                   onClick={() => setOpen(false)}
                   className={clsx(
-                    "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium",
-                    active
-                      ? "bg-minecraft-grass/20 text-minecraft-emerald"
-                      : "text-gray-400 hover:bg-white/5"
+                    "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition",
+                    active ? "bg-emerald-500/15 text-emerald-400" : "text-gray-400 hover:bg-white/5 hover:text-white"
                   )}
                 >
                   <Icon size={18} />
@@ -105,12 +92,7 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <a
-              href="https://discord.gg/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 mc-btn text-center text-sm"
-            >
+            <a href="https://discord.gg/" target="_blank" rel="noopener noreferrer" className="mt-3 btn-primary text-center">
               Entra nel Discord
             </a>
           </nav>
